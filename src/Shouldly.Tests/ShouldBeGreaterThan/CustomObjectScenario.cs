@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+﻿using Shouldly.Tests.TestHelpers;
 using Xunit;
 
 namespace Shouldly.Tests.ShouldBeGreaterThan
@@ -12,21 +12,6 @@ namespace Shouldly.Tests.ShouldBeGreaterThan
             var customB = new Custom { Val = 1 };
             var comparer = new CustomComparer<Custom>();
             customA.ShouldBeGreaterThan(customB, comparer);
-        }
-
-        public class CustomComparer<T> : IComparer<T>
-        {
-            public int Compare(T x, T y)
-            {
-                Custom x1 = x as Custom;
-                Custom x2 = y as Custom;
-                return x1.Val > x2.Val ? 1 : -1;
-            }
-        }
-
-        class Custom
-        {
-            public int Val { get; set; }
         }
     }
 }
