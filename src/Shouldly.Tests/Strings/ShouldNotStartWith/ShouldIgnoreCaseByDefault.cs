@@ -1,15 +1,24 @@
 ﻿using NUnit.Framework;
+using Shouldly.Tests.TestHelpers;
 
 namespace Shouldly.Tests.Strings.ShouldNotStartWith
 {
-    public class ShouldIgnoreCaseByDefault
+    public class ShouldIgnoreCaseByDefault : ShouldlyShouldTestScenario
     {
-        [Test]
-        public void Test()
+
+        protected override void ShouldThrowAWobbly()
         {
-            TestHelpers.Should.Error(()=>
-            "Cheese".ShouldNotStartWith("CH"),
-            "\"Cheese\" should not start with \"CH\" but was \"Cheese\"");
+            "Cheese".ShouldNotStartWith("cH");
+        }
+
+        protected override string ChuckedAWobblyErrorMessage
+        {
+            get { return "\"Cheese\" should not start with \"cH\" but was \"Cheese\""; }
+        }
+
+        protected override void ShouldPass()
+        {
+            "Cheese".ShouldNotStartWith("Ce");
         }
     }
 }
