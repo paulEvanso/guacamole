@@ -8,7 +8,7 @@ namespace Shouldly.MessageGenerators
         {
             return context.ShouldMethod.StartsWith("Should")
                    && context.ShouldMethod.Contains("Contain")
-                   && context.Expected.GetType().BaseType != typeof(BinaryExpression);
+                   && !(context.Expected is Expression);
         }
 
         public override string GenerateErrorMessage(ShouldlyAssertionContext context)
