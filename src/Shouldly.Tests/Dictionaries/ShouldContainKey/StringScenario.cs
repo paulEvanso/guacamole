@@ -17,7 +17,7 @@ namespace Shouldly.Tests.Dictionaries.ShouldContainKey
 
         protected override string ChuckedAWobblyErrorMessage
         {
-            get { return "_dictionary should contain key \"bar\" but does not"; }
+            get { return "Dictionary \"_dictionary\" should contain key \"bar\" but does not"; }
         }
 
         protected override void ShouldPass()

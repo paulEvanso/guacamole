@@ -7,7 +7,7 @@ namespace Shouldly.Tests.Dictionaries.ShouldContainKeyAndValue
     {
         private readonly Dictionary<string, string> _dictionary = new Dictionary<string, string>
         {
-            { "Foo", ""}
+            { "Foo", "Bar"}
         };
         protected override void ShouldThrowAWobbly()
         {
@@ -16,12 +16,12 @@ namespace Shouldly.Tests.Dictionaries.ShouldContainKeyAndValue
 
         protected override string ChuckedAWobblyErrorMessage
         {
-            get { return "_dictionary should contain key and value \"bar\" but does not"; }
+            get { return "Dictionary \"_dictionary\" should contain key \"bar\" with value \"baz\" but the key does not exist"; }
         }
 
         protected override void ShouldPass()
         {
-            _dictionary.ShouldContainKeyAndValue("Foo", "");
+            _dictionary.ShouldContainKeyAndValue("Foo", "Bar");
         }
     }
 }
