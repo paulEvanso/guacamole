@@ -16,7 +16,7 @@ namespace Shouldly
 
         public static T ShouldBeTypeOf<T>(this object actual)
         {
-            ShouldBeTypeOf(actual, typeof(T));
+            ShouldBeTypeOf(actual, typeof (T));
             return (T) actual;
         }
 
@@ -27,7 +27,7 @@ namespace Shouldly
 
         public static void ShouldNotBeTypeOf<T>(this object actual)
         {
-            ShouldNotBeTypeOf(actual, typeof(T));
+            ShouldNotBeTypeOf(actual, typeof (T));
         }
 
         public static void ShouldNotBeTypeOf(this object actual, Type expected)
@@ -93,6 +93,16 @@ namespace Shouldly
         public static void ShouldNotBeSameAs(this object actual, object expected)
         {
             actual.AssertAwesomely(Is.Not.SameAs(expected), actual, expected);
+        }
+
+        public static void ShouldBeOneOf<T>(this T actual, params T[] expected)
+        {
+            expected.ShouldContain(actual);
+        }
+
+        public static void ShouldNotBeOneOf<T>(this T actual, params T[] expected)
+        {
+            expected.ShouldNotContain(actual);
         }
     }
 }
